@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="Reload button">
+  <rect width="24" height="24" rx="6" fill="#3B62D9"/>
+  <path d="M10.55 20.27A8.4 8.4 0 1 1 19.28 16.2" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M21.86 15 19.28 16.2 19.02 19.04" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Reload Button",
+    "description": "A small plugin: one refresh glyph in the sidebar foot, directly above the account name. It opens a panel with the plugin's own details and can reload the interface so updated client plugins take effect. Nothing here is added to the session context.",
+    "detail": "detail/DETAIL.md"
+  }
+}
