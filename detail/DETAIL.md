@@ -1,8 +1,8 @@
-# Reload Button
+# Reload DSH
 
 A deliberately small plugin: one reload button in the sidebar foot, directly above
-the account row, and a panel that applies client plugins rebuilt since the page
-loaded.
+the account row, and a Close/Reload confirmation that applies client plugins
+rebuilt since the page loaded.
 
 ## What it does
 
@@ -19,8 +19,7 @@ loaded.
   aligned, directly above your account name.
 - The mark is a refresh arrow, because the panel's one action is reloading the
   page to pick up a rebuilt client plugin.
-- Pressing it opens a panel that states what the plugin is, which slot it
-  occupies, and its version.
+- Pressing it opens a small confirmation with only **Close** and **Reload**.
 
 ## What it does not do
 
@@ -35,8 +34,8 @@ loaded.
 ## The reload action
 
 Client plugins are loaded when the page loads. If you rebuild or update a client
-plugin, the running page keeps the copy it already has, so the panel offers a
-reload — with a confirmation step, because reloading discards unsent input.
+plugin, the running page keeps the copy it already has, so the button offers a
+reload behind a Close/Reload confirmation. Reloading discards unsent input.
 
 Reloading the page is not a restart: the Host process, Sessions and running work
 continue. Only plugins whose Host module changed need a fuller restart, which the

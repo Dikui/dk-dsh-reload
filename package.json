@@ -1,8 +1,8 @@
 {
   "name": "dk-dsh-reload",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
-  "description": "A small reload button in the sidebar foot, above the account name: it shows the plugin's own details and can reload the interface so rebuilt client plugins take effect. Its copy is display-only and never reaches a session.",
+  "description": "A small reload button in the sidebar foot, above the account name: a Close/Reload confirmation that reloads the interface so rebuilt client plugins take effect. Its copy is display-only and never reaches a session.",
   "license": "UNLICENSED",
   "type": "module",
   "main": "./index.js",

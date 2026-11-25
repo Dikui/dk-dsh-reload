@@ -19,7 +19,7 @@ const source = await readFile(path.join(root, 'client.js'), 'utf8')
 
 /** A React stand-in: enough shape for the module, none of the scheduling. */
 function createReact() {
-  const state = { queue: [] }
+  const state = { queue: [], reloads: 0 }
   return {
     state,
     React: {
@@ -91,7 +91,10 @@ function loadModule() {
   const { React, state } = createReact()
   const appended = []
   const context = {
-    window: { __ModuleLoader__: { load: config => { context.loaded = config } } },
+    window: {
+      __ModuleLoader__: { load: config => { context.loaded = config } },
+      location: { reload: () => { state.reloads += 1 } },
+    },
     document: {
       head: { appendChild: element => appended.push(element) },
       createElement: () => ({ dataset: {}, textContent: '', remove() {} }),
@@ -163,7 +166,7 @@ test('registers one entry in the sidebar foot, above settings', () => {
   assert.equal(definition.id, 'dk-dsh-reload-action')
   assert.equal(definition.order, 10)
   assert.equal(definition.locale, 'dk-dsh-reload.client')
-  assert.equal(definition.label, 'Reload button')
+  assert.equal(definition.label, 'Reload DSH')
   assert.deepEqual(effects, [
     'dk-dsh-reload: locale',
     'dk-dsh-reload: styles',
@@ -197,15 +200,15 @@ test('renders one icon-only button in either sidebar width', () => {
     const button = find(tree, node => node.props?.type === 'button')
     assert.ok(button, 'the footer action renders a real button')
     assert.equal(button.props.className, 'dkr-action')
-    assert.equal(button.props.title, 'Reload button')
-    assert.equal(button.props['aria-label'], 'Reload button')
+    assert.equal(button.props.title, 'Reload DSH')
+    assert.equal(button.props['aria-label'], 'Reload DSH')
     assert.equal(button.props['aria-haspopup'], 'dialog')
     assert.equal(find(tree, node => node.type === 'span'), null, 'the glyph carries no label')
     assert.ok(find(tree, node => node.type === 'svg'), 'the glyph is drawn')
   }
 })
 
-test('opens a native dialog that states what the plugin is', () => {
+test('opens a native dialog with only close and reload', () => {
   const { registration, state } = mount()
   state.queue = [true]
   const tree = render(registration.component({ wide: true }))
@@ -213,25 +216,21 @@ test('opens a native dialog that states what the plugin is', () => {
   assert.ok(dialog, 'an open panel is a modal dialog')
   assert.equal(dialog.props['aria-labelledby'], 'dkr-title')
 
+  const buttons = findAll(dialog, node => node.type === 'button')
+  assert.deepEqual(buttons.map(node => text(node)), ['Close', 'Reload'], 'the panel offers exactly the two actions')
+
   const body = text(tree)
-  assert.match(body, /Reload button/)
-  assert.match(body, /sidebar\.footer\.action/)
-  assert.match(body, /0\.0\.1/)
-  assert.match(body, /Nothing is added to it\./, 'the panel says nothing enters the session')
-  assert.ok(dialog.props.children, 'the dialog carries a body')
+  assert.match(body, /Reload DSH/)
+  assert.doesNotMatch(body, /sidebar\.footer\.action|0\.0\.1|Nothing is added to it\./, 'no description or detail rows')
 })
 
-test('reloading is behind a confirmation step', () => {
-  const confirmed = mount()
-  confirmed.state.queue = [true]
-  const openPanel = render(confirmed.registration.component({ wide: true }))
-  const firstButtons = findAll(openPanel, node => node.type === 'button').map(node => text(node))
-  assert.ok(firstButtons.includes('Reload interface'), 'the panel offers a reload')
-  assert.equal(firstButtons.includes('Reload now'), false, 'never reload on the first press')
-
-  const asking = mount()
-  asking.state.queue = [true, true]
-  const confirming = render(asking.registration.component({ wide: true }))
-  assert.match(text(confirming), /Unsent input is lost/, 'the confirmation states the cost')
-  assert.ok(text(confirming).includes('Reload now'))
+test('reload is the only page action', () => {
+  const { registration, state } = mount()
+  state.queue = [true]
+  const tree = render(registration.component({ wide: true }))
+  const buttons = findAll(tree, node => node.props?.className === 'dkr-button')
+  assert.equal(buttons.length, 2)
+  assert.equal(state.reloads, 0)
+  buttons[1].props.onClick()
+  assert.equal(state.reloads, 1, 'Reload reloads the page at once')
 })

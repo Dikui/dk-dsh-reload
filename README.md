@@ -13,7 +13,7 @@ sidebar
 - Client half: `client.js` registers one icon button in
   `sidebar.footer.action` (list slot; 28px trigger with a 15px mark, the same
   footprint as the subscription quota gauge beside it, label on hover only) and
-  opens a native `<dialog>` panel whose one action reloads the page.
+  opens a native `<dialog>` confirmation with only **Close** and **Reload**.
 - Host half: `index.js` is an empty `apply()`. The bundle registers no tool, no
   prompt section, no command and no Session event, so nothing about it can reach
   a model's context. `locale/*.json` and `detail/*` are display resources read
@@ -42,7 +42,7 @@ plugin_manager action:install_bundle target:<absolute path to this checkout>
 or Plugins → Plugin Manager → Add plugin, pointing it at this directory.
 
 Reload the page after installing or after rebuilding `client.js`; the panel's
-**Reload interface** action does the same thing with a confirmation step.
+**Reload** action does the same thing.
 
 ## Check and test
 

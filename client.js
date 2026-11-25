@@ -10,9 +10,9 @@
  * it, exactly where the sidebar flows its footer actions.
  *
  * Pressing it opens a native modal `<dialog>`: the top layer needs no portal and
- * no help from the sidebar's overflow or transforms. The panel states what this
- * plugin is and offers one guarded action — reloading the page, which is how a
- * client plugin rebuilt since the page loaded reaches the running interface.
+ * no help from the sidebar's overflow or transforms. The dialog is only a
+ * confirmation — Close, or Reload — and reloading the page is how a client
+ * plugin rebuilt since the page loaded reaches the running interface.
  *
  * Nothing here is model-visible. There is no tool, no prompt section and no
  * Session event; every string below is UI copy for the person at the screen,
@@ -29,35 +29,19 @@ window.__ModuleLoader__.load({
     /** The single slot this bundle occupies. */
     const SLOT = 'sidebar.footer.action'
     /** Kept in step with package.json by test/manifest.test.mjs. */
-    const VERSION = '0.0.1'
+    const VERSION = '0.0.2'
 
     const messages = {
       en: {
-        action: 'Reload button',
-        title: 'Reload button',
-        intro: 'A small plugin. This refresh glyph sits at the left end of the sidebar foot, directly above your account name, matching the glyph beside it. The panel applies client plugins rebuilt since the page loaded.',
-        keySlot: 'Slot',
-        keyVersion: 'Version',
-        keyContext: 'Session context',
-        valueContext: 'Nothing is added to it.',
-        reload: 'Reload interface',
-        confirmReload: 'Reload now',
-        reloadWarning: 'Reloading restarts the page. Unsent input is lost and in-page work is interrupted.',
-        cancel: 'Cancel',
+        action: 'Reload DSH',
+        title: 'Reload DSH',
+        reload: 'Reload',
         close: 'Close',
       },
       zh: {
-        action: '刷新按钮',
-        title: '刷新按钮',
-        intro: '一个小插件。刷新图标落在侧栏底部、用户名称上方，和旁边的图标同样大小。面板可以应用本次页面加载之后重建过的客户端插件。',
-        keySlot: '挂载位置',
-        keyVersion: '版本',
-        keyContext: '会话上下文',
-        valueContext: '不注入任何内容。',
-        reload: '刷新界面',
-        confirmReload: '确认刷新',
-        reloadWarning: '刷新会重新加载页面：未发送的输入会丢失，进行中的界面操作会被打断。',
-        cancel: '取消',
+        action: '刷新 DSH',
+        title: '刷新 DSH',
+        reload: '刷新',
         close: '关闭',
       },
     }
@@ -92,20 +76,11 @@ window.__ModuleLoader__.load({
 .dkr-action:hover{background-color:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12));color:var(--dsw-alias-label-primary,#f2f2f2)}
 .dkr-action:focus-visible{outline:2px solid var(--dsw-focus-ring-color,var(--dsw-alias-label-primary,currentColor));outline-offset:2px}
 .dkr-icon{display:block;width:15px;height:15px;flex:none}
-.dkr-dialog{width:min(420px,calc(100vw - 32px));margin:auto;padding:0;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.22));border-radius:var(--dsw-radius-lg,14px);background:var(--dsw-alias-bg-layer-1,#1c1c1e);color:var(--dsw-alias-label-primary,#f2f2f2);box-shadow:0 24px 80px var(--dsw-alias-bg-mask-1,rgba(0,0,0,.5));font-family:inherit;font-size:14px;line-height:1.45}
+.dkr-dialog{width:min(340px,calc(100vw - 32px));margin:auto;padding:0;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.22));border-radius:var(--dsw-radius-lg,14px);background:var(--dsw-alias-bg-layer-1,#1c1c1e);color:var(--dsw-alias-label-primary,#f2f2f2);box-shadow:0 24px 80px var(--dsw-alias-bg-mask-1,rgba(0,0,0,.5));font-family:inherit;font-size:14px;line-height:1.45}
 .dkr-dialog::backdrop{background:var(--dsw-alias-bg-mask-3,rgba(0,0,0,.45))}
-.dkr-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 6px}
+.dkr-head{padding:16px 18px 4px}
 .dkr-title{margin:0;font-size:16px;font-weight:600}
-.dkr-close{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:var(--dsw-radius-sm,6px);background:transparent;color:var(--dsw-alias-label-tertiary,#8b8f98);font-size:18px;line-height:1;cursor:pointer}
-.dkr-close:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.14))}
-.dkr-body{padding:0 18px 4px}
-.dkr-intro{margin:4px 0 12px;color:var(--dsw-alias-label-secondary,#b6b6b6)}
-.dkr-rows{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0 0 12px;font-size:13px}
-.dkr-key{margin:0;color:var(--dsw-alias-label-tertiary,#8b8f98)}
-.dkr-value{margin:0;color:var(--dsw-alias-label-secondary,#b6b6b6);overflow-wrap:anywhere}
-.dkr-value code{font-family:var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12px}
-.dkr-warn{margin:0 0 8px;color:var(--dsw-alias-state-warning-primary,#c98a00);font-size:13px}
-.dkr-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px 16px}
+.dkr-foot{display:flex;justify-content:flex-end;gap:8px;padding:8px 18px 16px}
 .dkr-button{padding:6px 14px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.25));border-radius:var(--dsw-radius-sm,8px);background:transparent;color:var(--dsw-alias-label-primary,#f2f2f2);font:inherit;font-size:13px;cursor:pointer}
 .dkr-button:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.14))}
 .dkr-button[data-variant='primary']{border-color:transparent;background:var(--dsw-alias-button-primary-fill,var(--dsw-alias-brand-primary,#247bbf));color:var(--dsw-alias-label-primary-inverted,#fff)}
@@ -134,21 +109,8 @@ window.__ModuleLoader__.load({
       h(Icon, null))
     }
 
-    /** Rows of plain facts; the panel is a test fixture, not a settings page. */
-    function Rows({ tr }) {
-      const rows = [
-        [tr('keySlot'), h('code', null, SLOT)],
-        [tr('keyVersion'), h('code', null, VERSION)],
-        [tr('keyContext'), tr('valueContext')],
-      ]
-      return h('dl', { className: 'dkr-rows' }, rows.map(([key, value], index) => h(React.Fragment, { key: index },
-        h('dt', { className: 'dkr-key' }, key),
-        h('dd', { className: 'dkr-value' }, value))))
-    }
-
     function Panel({ tr, onClose }) {
       const ref = React.useRef(null)
-      const [confirming, setConfirming] = React.useState(false)
 
       React.useEffect(() => {
         const dialog = ref.current
@@ -167,16 +129,6 @@ window.__ModuleLoader__.load({
         }
       }, [])
 
-      const buttons = confirming
-        ? [
-            h('button', { key: 'cancel', type: 'button', className: 'dkr-button', onClick: () => setConfirming(false) }, tr('cancel')),
-            h('button', { key: 'reload', type: 'button', className: 'dkr-button', 'data-variant': 'primary', onClick: () => window.location.reload() }, tr('confirmReload')),
-          ]
-        : [
-            h('button', { key: 'close', type: 'button', className: 'dkr-button', onClick: onClose }, tr('close')),
-            h('button', { key: 'ask', type: 'button', className: 'dkr-button', onClick: () => setConfirming(true) }, tr('reload')),
-          ]
-
       return h('dialog', {
         ref,
         className: 'dkr-dialog',
@@ -184,13 +136,15 @@ window.__ModuleLoader__.load({
         onClick: event => { if (event.target === ref.current) onClose() },
       },
       h('div', { className: 'dkr-head' },
-        h('h2', { className: 'dkr-title', id: 'dkr-title' }, tr('title')),
-        h('button', { type: 'button', className: 'dkr-close', 'aria-label': tr('close'), onClick: onClose }, '\u00d7')),
-      h('div', { className: 'dkr-body' },
-        h('p', { className: 'dkr-intro' }, tr('intro')),
-        h(Rows, { tr }),
-        confirming ? h('p', { className: 'dkr-warn', role: 'status' }, tr('reloadWarning')) : null),
-      h('div', { className: 'dkr-foot' }, buttons))
+        h('h2', { className: 'dkr-title', id: 'dkr-title' }, tr('title'))),
+      h('div', { className: 'dkr-foot' },
+        h('button', { type: 'button', className: 'dkr-button', onClick: onClose }, tr('close')),
+        h('button', {
+          type: 'button',
+          className: 'dkr-button',
+          'data-variant': 'primary',
+          onClick: () => window.location.reload(),
+        }, tr('reload'))))
     }
 
     function FooterAction({ tr }) {
