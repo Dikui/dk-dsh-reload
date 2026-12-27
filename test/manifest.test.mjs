@@ -24,6 +24,7 @@ test('manifest identity and entry points', () => {
   assert.equal(manifest.type, 'module')
   assert.equal(manifest.exports['.'], './index.js')
   assert.equal(manifest.exports['./client'], './client.js')
+  assert.equal(manifest.engines.dsh, '>=0.2.2-rc.1 <0.3.0 || 0.4.0-rc.1')
   assert.ok(manifest.exports['./locale/*.json'], 'locale files must be exported')
   assert.ok(manifest.exports['./icon'], 'icon must be exported')
   assert.ok(exists('index.js') && exists('client.js'), 'declared entry points must exist')
