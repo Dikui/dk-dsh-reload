@@ -29,7 +29,7 @@ window.__ModuleLoader__.load({
     /** The single slot this bundle occupies. */
     const SLOT = 'sidebar.footer.action'
     /** Kept in step with package.json by test/manifest.test.mjs. */
-    const VERSION = '0.0.3'
+    const VERSION = '0.0.4'
 
     const messages = {
       en: {

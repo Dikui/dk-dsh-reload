@@ -1,6 +1,6 @@
 {
   "name": "dk-dsh-reload",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "private": true,
   "description": "A small reload button in the sidebar foot, above the account name: a Close/Reload confirmation that reloads the interface so rebuilt client plugins take effect. Its copy is display-only and never reaches a session.",
   "license": "UNLICENSED",
@@ -24,7 +24,7 @@
   ],
   "engines": {
     "node": ">=22.19.0",
-    "dsh": ">=0.2.2-rc.1 <0.3.0 || 0.4.0-rc.1"
+    "dsh": ">=0.2.2-rc.1 <0.3.0 || 0.4.0-rc.1 || 0.4.0-rc.2"
   },
   "scripts": {
     "check": "node --check index.js && node --check client.js && node --test test/*.test.mjs",
